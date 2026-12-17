@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Me localiser</title>
+<meta name="theme-color" content="#0b4a6f">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b4a6f;color:#fff;font:18px/1.4 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+b{display:block;font-size:28px;margin-bottom:8px}
+button{margin-top:18px;min-height:56px;padding:0 22px;border:0;border-radius:14px;background:#fff;color:#0b4a6f;font:700 18px system-ui,sans-serif}
+</style></head><body>
+<div><b>📍 Je te localise…</b><p id="m">Autorise la position une seule fois, Chrome s'en souviendra.</p><button id="r" hidden>Réessayer</button></div>
+<script>
+{
+const B='https://claude.ai/artifact/Y9mAZAyN54QXmNifkyFLQr';
+const m=document.getElementById('m'),r=document.getElementById('r');
+function go(){m.textContent='Autorise la position une seule fois, Chrome s\'en souviendra.';r.hidden=true;
+ navigator.geolocation.getCurrentPosition(p=>{
+  const la=Math.round(p.coords.latitude*1e6),lo=Math.round(p.coords.longitude*1e6);
+  location.replace(`${B}#p-${String(la).padStart(8,'0')}-${String(lo).padStart(7,'0')}`)},
+ e=>{m.textContent=e.code===1?'La position est refusée : dans Chrome, touche le cadenas à gauche de l\'adresse, puis Autorisations > Position > Autoriser.':'Position introuvable pour l\'instant (active la localisation du téléphone).';r.hidden=false},
+ {enableHighAccuracy:true,timeout:15000,maximumAge:30000})}
+r.addEventListener('click',go);go();
+}
+</script>
+</body></html>
